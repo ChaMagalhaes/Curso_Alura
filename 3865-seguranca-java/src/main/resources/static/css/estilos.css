@@ -32,12 +32,7 @@ body {
 .header-container {
     display: flex;
     align-items: center;
-    justify-content: flex-start;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
+    justify-content: space-between;
 }
 
 .logo img {
@@ -48,7 +43,11 @@ body {
     display: flex;
     justify-content: space-between;
     width: 100%;
-    margin: 0 20px;
+    margin-left: 20px;
+}
+
+.nav-left, .nav-right {
+    list-style: none;
 }
 
 .nav-links {
@@ -80,15 +79,10 @@ body {
     color: #2979ff;
 }
 
-.header nav ul {
-    list-style: none;
-    display: flex;
-    align-items: center;
-}
-
 .header nav li {
     position: relative;
-    text-align: center;
+    text-align: left;
+    list-style: none;
 }
 
 .header nav a {
@@ -120,17 +114,27 @@ body {
     width: 100%;
 }
 
-.header .dropdown-menu a {
+.header .dropdown-menu a,
+.header .dropdown-menu button {
     padding: 10px 20px;
     color: #fff;
     text-transform: uppercase;
     display: block;
     transition: background-color 0.3s;
+    border: none;
+    background: none;
+    text-align: left;
+    cursor: pointer;
 }
 
-.header .dropdown-menu a:hover {
-    background-color: #2979FF;
+.header .dropdown-menu a:hover,
+.header .dropdown-menu button:hover {
+    background-color: #2979ff;
     color: #fff;
+}
+
+.header .dropdown-menu form {
+    margin: 0;
 }
 
 .arrow-down {
@@ -257,7 +261,14 @@ body {
     cursor: pointer;
     border: none;
     transition: all 0.3s ease;
-    text-decoration: none;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+    flex-direction: row;
+    justify-content: flex-end;
+    flex-wrap: wrap;
 }
 
 .buttons button {
@@ -269,7 +280,7 @@ body {
 }
 
 .btn-primary {
-    background-color: #339CFF;
+    background-color: #339cff;
     color: #fff;
 }
 
@@ -279,7 +290,7 @@ body {
 }
 
 .btn-tertiary {
-    background-color: #319E0B;
+    background-color: #319e0b;
     color: white;
     padding: 10px 15px;
     border: none;
@@ -316,14 +327,14 @@ body {
     width: 100%;
     padding: 12px;
     border-radius: 8px;
-    border: 1px solid #81B7E1;
-    background-color: #F3F9FA;
-    color: #6B6E71;
+    border: 1px solid #81b7e1;
+    background-color: #f3f9fa;
+    color: #6b6e71;
 }
 
 .footer {
-    background-color: #0B3B60;
-    color: #E7EBEF;
+    background-color: #0b3b60;
+    color: #e7ebef;
     padding: 20px 0;
     text-align: center;
     margin-top: auto;
@@ -341,7 +352,7 @@ body {
 }
 
 .hero {
-    background: linear-gradient(180deg, #64B4FF 0%, #339CFF 52%);
+    background: linear-gradient(180deg, #64b4ff 0%, #339cff 52%);
     padding: 120px 0;
     color: #fff;
 }
@@ -362,7 +373,7 @@ body {
     font-size: 81px;
     font-weight: bold;
     margin-bottom: 30px;
-    color: #0B3B60;
+    color: #0b3b60;
     display: flex;
     align-items: center;
 }
@@ -377,17 +388,17 @@ body {
     font-weight: 700;
     line-height: 1.2;
     margin-bottom: 20px;
-    color: #E7EBEF;
+    color: #e7ebef;
 }
 
 .hero-title span {
-    color: #0B3B60;
+    color: #0b3b60;
 }
 
 .hero-subtitle {
     font-size: 35px;
     line-height: 1.2;
-    color: #E7EBEF;
+    color: #e7ebef;
 }
 
 .hero-image {
@@ -512,25 +523,28 @@ body {
     color: #fff;
 }
 
+/* Responsiveness Adjustments */
 @media (max-width: 768px) {
     .container {
         padding: 0 10px;
     }
 
-    .header .container {
+    .header-container {
         flex-direction: column;
+        align-items: flex-start;
     }
 
-    .header nav {
+    .main-nav {
         margin-top: 10px;
+        flex-wrap: wrap;
     }
 
-    .header nav ul {
+    .nav-links {
         flex-direction: column;
-        text-align: center;
+        align-items: flex-start;
     }
 
-    .header nav li {
+    .nav-links li {
         margin-left: 0;
         margin-bottom: 5px;
     }
@@ -591,5 +605,64 @@ body {
     .hero-image img:last-child {
         margin-left: 0;
         max-height: 268px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-container {
+        align-items: center;
+    }
+
+    .logo {
+        margin-bottom: 15px;
+    }
+
+    .table-controls {
+        justify-content: center;
+    }
+
+    .tabela th,
+    .tabela td {
+        padding: 8px;
+        font-size: 0.875rem;
+    }
+
+    .hero-content {
+        max-width: 80%;
+        padding-right: 10px;
+    }
+
+    .hero-title {
+        font-size: 24px;
+    }
+
+    .hero-subtitle {
+        font-size: 16px;
+    }
+
+    .hero-image img {
+        max-height: 200px;
+    }
+
+    .card {
+        padding: 20px 10px;
+    }
+}
+
+@media (max-width: 320px) {
+    .header-container {
+        align-items: center;
+    }
+
+    .hero-title {
+        font-size: 20px;
+    }
+
+    .hero-subtitle {
+        font-size: 14px;
+    }
+
+    .hero-image img {
+        max-height: 150px;
     }
 }
